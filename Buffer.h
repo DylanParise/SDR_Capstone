@@ -17,17 +17,20 @@ private:
     int count;
 
 public:
+
     Buffer(int capacity);
 
+    //getters and setters
     int getCapacity();
     int getReadIndex();
     int getWriteIndex();
     int getCount();
-
     void setReadIndex(int index);
     void setWriteIndex(int index);
     void setCount(int count);
+
+
 };
 
 
-#endif //SDR_CAPSTONE_BUFFER_H
+#endif
