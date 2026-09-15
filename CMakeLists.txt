@@ -6,5 +6,11 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_executable(SDR_Capstone
         main.cpp
-        Buffer.cpp
+        src/Buffer.cpp
+        src/filter.cpp
+        src/filter.h
+        src/demodulator.cpp
+        src/demodulator.h
+        src/tuner.cpp
+        src/tuner.h
 )

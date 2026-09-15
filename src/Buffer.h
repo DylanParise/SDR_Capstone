@@ -29,6 +29,14 @@ public:
     void setWriteIndex(int index);
     void setCount(int count);
 
+    //easy calls for logic
+    bool isEmpty();
+    bool isFull();
+
+    //how we interact with the buffer
+    void write(int value);
+    int read();
+
 
 };
 
