@@ -1,6 +1,7 @@
 #ifndef SDR_CAPSTONE_BUFFER_H
 #define SDR_CAPSTONE_BUFFER_H
 
+#include <complex>
 #include <vector>
 
 //Circular Buffer design
@@ -9,7 +10,7 @@ class Buffer {
 
 
 private:
-    std::vector<int> buffer;
+    std::vector<std::complex<float>> buffer;
 
     int capacity;
     int readIndex;
@@ -34,8 +35,8 @@ public:
     bool isFull();
 
     //how we interact with the buffer
-    void write(int value);
-    int read();
+    void write(std::complex<float> value);
+    std::complex<float> read();
 
 
 };
