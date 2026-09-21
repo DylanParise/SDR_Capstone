@@ -37,6 +37,7 @@ public:
     //how we interact with the buffer
     void write(std::complex<float> value);
     std::complex<float> read();
+    std::complex<float> get(int i);
 
 
 };

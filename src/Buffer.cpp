@@ -47,3 +47,14 @@ std::complex<float> Buffer::read() {
 
     return x;
 }
+
+//Gets the newest value from the buffer. Used in the FIR filter
+std::complex<float> Buffer::get(int i) {
+    if (isEmpty()) {return {-1, -1};}
+
+    //this makes the 0 input for i return the newest value
+    int index = (writeIndex - 1 - i + capacity) % capacity;
+
+    return this->buffer[index];
+
+}

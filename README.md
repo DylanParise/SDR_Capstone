@@ -7,4 +7,6 @@ also continue working on the buffer
 
 WOah look at me
 
+
+My Goat W3 Schools: https://www.w3schools.com/cpp/default.asp
 Buffer Resource: https://embeddedartistry.com/blog/2017/05/17/creating-a-circular-buffer-in-c-and-c/
