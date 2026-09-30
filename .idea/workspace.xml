@@ -29,11 +29,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/TapGenerator.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/TapGenerator.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Buffer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Buffer.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Buffer.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Buffer.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/filter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/filter.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/filter.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/filter.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,6 +103,11 @@
   </component>
   <component name="RunManager">
     <configuration name="SDR_Capstone" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="SDR_Capstone" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="SDR_Capstone">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>

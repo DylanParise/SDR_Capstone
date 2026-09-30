@@ -3,31 +3,19 @@
 #include "src/demodulator.h"
 #include "src/filter.h"
 #include "src/tuner.h"
+#include "src/TapGenerator.h"
 
 
 int main() {
+    //NEW TEST
+    //This is to test the filter and taps together
+    int numTaps = 51;
+    float cutoffFrequency = 5000;
+    float sampleRate = 48000;
+    int decimationFactor = 4;
 
-    //create a buffer with a capacity of 10
-    Buffer buffer(5);
+    std::vector<float> taps =
+        TapGenerator::lowPass(numTaps, cutoffFrequency, sampleRate);
 
-    buffer.write({0, 1});
-    buffer.write({2, 3});
-    buffer.write({4, 5});
-    buffer.write({6, 7});
-    buffer.write({8, 9});
-    //buffer.write({10, 11});
-    //buffer.write({12, 13});
-
-    //test that the capacity was set correctly
-    std::cout << "Capacity: " << buffer.getCapacity() << std::endl;
-    std::cout << "Value 1: " << buffer.read() << std::endl;
-    std::cout << "Value 2: " << buffer.read() << std::endl;
-    std::cout << "Value 3: " << buffer.read() << std::endl;
-    std::cout << "Value 4: " << buffer.read() << std::endl;
-
-
-    std::cout << "Value 8: " << buffer.get(0) << std::endl;
-    std::cout << "Value 5: " << buffer.read() << std::endl;
-
-    return 0;
+    filter fir(taps, decimationFactor);
 }

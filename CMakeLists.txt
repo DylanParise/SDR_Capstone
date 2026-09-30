@@ -13,4 +13,6 @@ add_executable(SDR_Capstone
         src/demodulator.h
         src/tuner.cpp
         src/tuner.h
+        src/TapGenerator.cpp
+        src/TapGenerator.h
 )
