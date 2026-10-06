@@ -6,7 +6,7 @@
 #define SDR_CAPSTONE_DEMODULATOR_H
 
 
-class demodulator {
+class Demodulator {
 };
 
 

@@ -2,10 +2,10 @@
 // Created by dylan on 9/15/2026.
 //
 
-#include "filter.h"
+#include "Filter.h"
 
 
-filter::filter(std::vector<float> taps, int decimationFactor)
+Filter::Filter(std::vector<float> taps, int decimationFactor)
     : taps(taps),
       history(taps.size()), //Must match taps length
       decimationFactor(decimationFactor),
@@ -13,22 +13,29 @@ filter::filter(std::vector<float> taps, int decimationFactor)
 
 }
 
-int filter::getDecimationFactor() {return this->decimationFactor;}
+int Filter::getDecimationFactor() {return this->decimationFactor;}
 
-void filter::setDecimationFactor(int decimationFactor) {
+void Filter::setDecimationFactor(int decimationFactor) {
     this->decimationFactor = decimationFactor;
 }
 
-int filter::getDecimationCounter() {return this->decimationCounter;}
+int Filter::getDecimationCounter() {return this->decimationCounter;}
 
-void filter::setDecimationCounter(int decimationCounter) {
+void Filter::setDecimationCounter(int decimationCounter) {
     this->decimationCounter = decimationCounter;
 }
 
-std::optional<std::complex<float>> filter::process(std::complex<float> sample) {
+std::optional<std::complex<float>> Filter::process(std::complex<float> sample) {
 
-    //add sample to history and increment the counter
+    //add sample to history
     history.write(sample);
+
+    //wait until there are enough samples to filter
+    if (!history.isFull()) {
+        return std::nullopt;
+    }
+
+    //increment counter once we have enough samples
     decimationCounter++;
 
     //Check if it is time to return data if it isn't then return nothing

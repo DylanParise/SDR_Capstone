@@ -10,7 +10,7 @@
 #include "Buffer.h"
 
 
-class filter {
+class Filter {
     private:
     std::vector<float> taps;
     Buffer history;
@@ -19,7 +19,7 @@ class filter {
     int decimationCounter;
 
     public:
-    filter(std::vector<float> taps, int decimationFactor);
+    Filter(std::vector<float> taps, int decimationFactor);
 
     int getDecimationFactor();
     int getDecimationCounter();

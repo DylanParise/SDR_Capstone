@@ -1,8 +1,8 @@
 #include <iostream>
 #include "src/Buffer.h"
-#include "src/demodulator.h"
-#include "src/filter.h"
-#include "src/tuner.h"
+#include "src/Demodulator.h"
+#include "src/Filter.h"
+#include "src/Tuner.h"
 #include "src/TapGenerator.h"
 
 
@@ -17,5 +17,5 @@ int main() {
     std::vector<float> taps =
         TapGenerator::lowPass(numTaps, cutoffFrequency, sampleRate);
 
-    filter fir(taps, decimationFactor);
+    Filter fir(taps, decimationFactor);
 }

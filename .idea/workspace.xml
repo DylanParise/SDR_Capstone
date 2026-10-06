@@ -19,7 +19,11 @@
   </component>
   <component name="CMakeRunConfigurationManager">
     <generated>
+      <config projectName="SDR_Capstone" targetName="TapGeneratorTest" />
+      <config projectName="SDR_Capstone" targetName="FilterTest" />
+      <config projectName="SDR_Capstone" targetName="TunerTest" />
       <config projectName="SDR_Capstone" targetName="SDR_Capstone" />
+      <config projectName="SDR_Capstone" targetName="BufferTest" />
     </generated>
   </component>
   <component name="CMakeSettings" AUTO_RELOAD="true">
@@ -29,14 +33,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/TapGenerator.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TapGenerator.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Tests/BufferTest.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Tests/FilterTest.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Tests/TapGeneratorTest.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Tests/TunerTest.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/main.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/filter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/filter.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/filter.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/filter.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Buffer.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Buffer.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/demodulator.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demodulator.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/demodulator.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demodulator.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/filter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filter.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/filter.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Filter.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tuner.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tuner.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/tuner.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tuner.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,6 +60,10 @@
   <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Tests/BufferTest.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/src/Tests/BufferTest.cpp" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="66Q3z6Tf" />
@@ -68,63 +83,123 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;CMake Application.SDR_Capstone.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Filter&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;CMakeSettings&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "CMake Application.BufferTest.executor": "Run",
+    "CMake Application.FilterTest.executor": "Run",
+    "CMake Application.SDR_Capstone.executor": "Run",
+    "CMake Application.TapGeneratorTest.executor": "Run",
+    "CMake Application.TunerTest.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "Filter",
+    "ignore.virus.scanning.warn.message": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "CMakeSettings"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone\src" />
+      <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="CMake Application.BufferTest">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BufferTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="BufferTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="BufferTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="FilterTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="FilterTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="FilterTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="SDR_Capstone" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="SDR_Capstone" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="SDR_Capstone">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+    <configuration name="TapGeneratorTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TapGeneratorTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TapGeneratorTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="TunerTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TunerTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TunerTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="CMake Application.BufferTest" />
+      <item itemvalue="CMake Application.FilterTest" />
+      <item itemvalue="CMake Application.SDR_Capstone" />
+      <item itemvalue="CMake Application.TapGeneratorTest" />
+      <item itemvalue="CMake Application.TunerTest" />
+    </list>
   </component>
-  <component name="SelectedDebugProfileService">{
-  &quot;profileIdByStamp&quot;: [
+  <component name="SelectedDebugProfileService"><![CDATA[{
+  "profileIdByStamp": [
     {
-      &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.SDR_Capstone&quot;,
-        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.BufferTest",
+        "cmake": "CMakeBuildProfile:Debug"
       },
-      &quot;second&quot;: &quot;bf6c24d5-1a00-4fa1-b489-78c106432341&quot;
+      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.TapGeneratorTest",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.SDR_Capstone",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.TunerTest",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.FilterTest",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
     }
   ],
-  &quot;modificationCount&quot;: 5
-}</component>
+  "modificationCount": 10
+}]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="" />

@@ -16,3 +16,22 @@ add_executable(SDR_Capstone
         src/TapGenerator.cpp
         src/TapGenerator.h
 )
+add_executable(BufferTest
+        src/Tests/BufferTest.cpp
+        src/Buffer.cpp
+)
+
+add_executable(TapGeneratorTest
+        src/Tests/TapGeneratorTest.cpp
+        src/TapGenerator.cpp
+)
+
+add_executable(FilterTest
+        src/Tests/FilterTest.cpp
+        src/filter.cpp
+        src/Buffer.cpp
+)
+add_executable(TunerTest
+        src/Tests/TunerTest.cpp
+        src/Tuner.cpp
+)

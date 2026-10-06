@@ -27,7 +27,16 @@ bool Buffer::isFull() {return this->count == this->capacity;}
 
 //write in new values like a queue % capacity for remainder when we overwrite oldest value
 void Buffer::write(std::complex<float> value) {
-    this->buffer[this->writeIndex] = value;
+
+    //If we must overwrite oldest index then you need to increment read index!
+    if (isFull()) {
+        this->buffer[this->writeIndex] = value;
+        setReadIndex((readIndex + 1) % capacity);
+    }
+    else {
+        this->buffer[this->writeIndex] = value;
+    }
+
     setWriteIndex((writeIndex + 1) % capacity);
     if (this->count < capacity) {
         setCount(count+1);

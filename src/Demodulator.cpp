@@ -2,4 +2,4 @@
 // Created by dylan on 9/15/2026.
 //
 
-#include "demodulator.h"
+#include "Demodulator.h"
