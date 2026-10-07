@@ -35,3 +35,10 @@ add_executable(TunerTest
         src/Tests/TunerTest.cpp
         src/Tuner.cpp
 )
+add_executable(SDRTest
+        src/Tests/SDRTest.cpp
+        src/Tuner.cpp
+        src/filter.cpp
+        src/Buffer.cpp
+        src/TapGenerator.cpp
+)
