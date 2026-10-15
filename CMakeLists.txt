@@ -15,6 +15,14 @@ add_executable(SDR_Capstone
         src/tuner.h
         src/TapGenerator.cpp
         src/TapGenerator.h
+        src/DCBlocker.cpp
+        src/DCBlocker.h
+        src/Deemphasis.cpp
+        src/Deemphasis.h
+        src/IqWavReader.cpp
+        src/IqWavReader.h
+        src/AudioWavWriter.cpp
+        src/AudioWavWriter.h
 )
 add_executable(BufferTest
         src/Tests/BufferTest.cpp
@@ -41,4 +49,24 @@ add_executable(SDRTest
         src/filter.cpp
         src/Buffer.cpp
         src/TapGenerator.cpp
+        src/Demodulator.cpp
+        src/DCBlocker.cpp
+        src/DCBlocker.h
+        src/Deemphasis.cpp
+        src/Deemphasis.h
+        src/IqWavReader.cpp
+        src/IqWavReader.h
+        src/AudioWavWriter.cpp
+        src/AudioWavWriter.h
+)
+add_executable(DemodulatorTest.cpp
+        src/Tests/DemodulatorTest.cpp
+        src/Demodulator.cpp
+        src/Tuner.cpp
+        src/filter.cpp
+        src/Buffer.cpp
+        src/TapGenerator.cpp
+
+
+
 )

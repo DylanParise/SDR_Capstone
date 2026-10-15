@@ -36,6 +36,9 @@ std::complex<float> Tuner::getOscillator() {
     std::complex<float> oscillator(cos(phase),-sin(phase));
 
     phase += phaseIncrement;
+    // Keep phase bounded: otherwise float loses precision over millions of samples.
+    if (phase > static_cast<float>(M_PI)) phase -= static_cast<float>(2.0 * M_PI);
+    else if (phase < -static_cast<float>(M_PI)) phase += static_cast<float>(2.0 * M_PI);
 
     return oscillator;
 }
