@@ -23,6 +23,8 @@ add_executable(SDR_Capstone
         src/IqWavReader.h
         src/AudioWavWriter.cpp
         src/AudioWavWriter.h
+        src/StereoDecoder.cpp
+        src/StereoDecoder.h
 )
 add_executable(BufferTest
         src/Tests/BufferTest.cpp
@@ -58,6 +60,8 @@ add_executable(SDRTest
         src/IqWavReader.h
         src/AudioWavWriter.cpp
         src/AudioWavWriter.h
+        src/StereoDecoder.cpp
+        src/StereoDecoder.h
 )
 add_executable(DemodulatorTest.cpp
         src/Tests/DemodulatorTest.cpp
@@ -69,4 +73,23 @@ add_executable(DemodulatorTest.cpp
 
 
 
+)
+
+add_executable(StereoDecoderTest.cpp
+        src/Tests/StereoDecoderTest.cpp
+        src/Tuner.cpp
+        src/filter.cpp
+        src/Buffer.cpp
+        src/TapGenerator.cpp
+        src/Demodulator.cpp
+        src/DCBlocker.cpp
+        src/DCBlocker.h
+        src/Deemphasis.cpp
+        src/Deemphasis.h
+        src/IqWavReader.cpp
+        src/IqWavReader.h
+        src/AudioWavWriter.cpp
+        src/AudioWavWriter.h
+        src/StereoDecoder.cpp
+        src/StereoDecoder.h
 )

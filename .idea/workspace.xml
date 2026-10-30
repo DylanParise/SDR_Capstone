@@ -24,6 +24,7 @@
       <config projectName="SDR_Capstone" targetName="FilterTest" />
       <config projectName="SDR_Capstone" targetName="TunerTest" />
       <config projectName="SDR_Capstone" targetName="DemodulatorTest.cpp" />
+      <config projectName="SDR_Capstone" targetName="StereoDecoderTest.cpp" />
       <config projectName="SDR_Capstone" targetName="SDR_Capstone" />
       <config projectName="SDR_Capstone" targetName="BufferTest" />
     </generated>
@@ -36,22 +37,15 @@
   <component name="ChangeListManager">
     <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="">
       <change afterPath="$PROJECT_DIR$/bfm.2021-12-16T14_23_16_147.wav" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/AudioWavWriter.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/AudioWavWriter.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/DCBlocker.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/DCBlocker.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Deemphasis.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Deemphasis.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/IqWavReader.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/IqWavReader.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Tests/DemodulatorTest.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/StereoDecoder.cpp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/StereoDecoder.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Tests/StereoDecoderTest.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Demodulator.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demodulator.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Demodulator.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demodulator.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AudioWavWriter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/AudioWavWriter.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AudioWavWriter.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/AudioWavWriter.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Tuner.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tuner.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,6 +89,7 @@
     "CMake Application.FilterTest.executor": "Run",
     "CMake Application.SDRTest.executor": "Run",
     "CMake Application.SDR_Capstone.executor": "Run",
+    "CMake Application.StereoDecoderTest.cpp.executor": "Run",
     "CMake Application.TapGeneratorTest.executor": "Run",
     "CMake Application.TunerTest.executor": "Run",
     "CidrDebugProfileConversion": "true",
@@ -110,6 +105,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "git-widget-placeholder": "Tuner",
     "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -122,6 +118,9 @@
   }
 }]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone" />
       <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone\src" />
@@ -153,6 +152,11 @@
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="StereoDecoderTest.cpp" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="StereoDecoderTest.cpp" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="StereoDecoderTest.cpp">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TapGeneratorTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TapGeneratorTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TapGeneratorTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -174,6 +178,7 @@
       <item itemvalue="CMake Application.FilterTest" />
       <item itemvalue="CMake Application.SDR_Capstone" />
       <item itemvalue="CMake Application.SDRTest" />
+      <item itemvalue="CMake Application.StereoDecoderTest.cpp" />
       <item itemvalue="CMake Application.TapGeneratorTest" />
       <item itemvalue="CMake Application.TunerTest" />
     </list>
@@ -228,9 +233,16 @@
         "cmake": "CMakeBuildProfile:Debug"
       },
       "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.StereoDecoderTest.cpp",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
     }
   ],
-  "modificationCount": 18
+  "modificationCount": 19
 }]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
