@@ -9,16 +9,15 @@
 #include <optional>
 #include "Buffer.h"
 
-
 class Filter {
-    private:
+private:
     std::vector<float> taps;
     Buffer history;
 
     int decimationFactor;
     int decimationCounter;
 
-    public:
+public:
     Filter(std::vector<float> taps, int decimationFactor);
 
     int getDecimationFactor();
@@ -27,9 +26,6 @@ class Filter {
     void setDecimationCounter(int decimationCounter);
 
     std::optional<std::complex<float>> process(std::complex<float> sample);
-    
-
 };
-
 
 #endif //SDR_CAPSTONE_FILTER_H

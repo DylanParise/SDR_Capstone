@@ -65,5 +65,9 @@ std::complex<float> Buffer::get(int i) {
     int index = (writeIndex - 1 - i + capacity) % capacity;
 
     return this->buffer[index];
+}
 
+//Direct access is used after the FIR filter calculates the initial index
+const std::complex<float>& Buffer::getAtIndex(int index) const {
+    return this->buffer[index];
 }

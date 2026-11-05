@@ -38,7 +38,7 @@ const std::string INPUT_FILE =
     "../bfm.2021-12-16T14_23_16_147.wav";
 
 const std::string OUTPUT_FILE =
-    "SDR_Stereo_MS2.wav";
+    "SDR_Stereo_RAHHHH2.wav";
 
 // ============================================================
 // FFT Spectrum Analyzer
@@ -227,9 +227,6 @@ public:
     }
 };
 
-// ============================================================
-// NEW: PLL Phase Alignment Analyzer
-// ============================================================
 
 class PLLPhaseAnalyzer {
 private:
@@ -348,8 +345,7 @@ public:
         //
         // Pearson correlation removes the mean,
         // effectively excluding the DC component.
-        double x =
-            static_cast<double>(pilot) * pilot;
+        double x = static_cast<double>(pilot) * pilot;
 
         // PLL-generated 38 kHz carrier
         double y = carrier38k;
@@ -437,9 +433,6 @@ public:
     }
 };
 
-// ============================================================
-// Final Stereo Audio Analyzer
-// ============================================================
 
 class StereoSeparationAnalyzer {
 private:

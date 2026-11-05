@@ -8,7 +8,6 @@
 
 class Buffer {
 
-
 private:
     std::vector<std::complex<float>> buffer;
 
@@ -39,8 +38,8 @@ public:
     std::complex<float> read();
     std::complex<float> get(int i);
 
-
+    //Get a sample using its physical index, without recalculating modulo for each FIR tap
+    const std::complex<float>& getAtIndex(int index) const;
 };
 
-
-#endif
+#endif //SDR_CAPSTONE_BUFFER_H

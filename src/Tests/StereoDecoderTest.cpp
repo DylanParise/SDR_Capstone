@@ -159,16 +159,16 @@ void testStereoRecovery(
         double sum = left + right;
         double difference = left - right;
 
-        // Generate 19 kHz pilot
+        // Generate 19 kHz pilot (broadcast standard: sine)
         double pilotPhase =
             2.0 * PI * pilotFrequency * t
             + startingPhase;
 
-        double pilot = std::cos(pilotPhase);
+        double pilot = std::sin(pilotPhase);
 
-        // Modulate L-R onto the 38 kHz subcarrier
+        // Modulate L-R onto the 38 kHz subcarrier (sin at twice the pilot phase)
         double stereoSignal =
-            difference * std::cos(2.0 * pilotPhase);
+            difference * std::sin(2.0 * pilotPhase);
 
         // Combine into an FM multiplex signal
         float multiplex = static_cast<float>(

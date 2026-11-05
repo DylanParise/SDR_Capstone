@@ -4,7 +4,6 @@
 
 #include "Filter.h"
 
-
 Filter::Filter(std::vector<float> taps, int decimationFactor)
     : taps(taps),
       history(taps.size()), //Must match taps length
@@ -46,12 +45,31 @@ std::optional<std::complex<float>> Filter::process(std::complex<float> sample) {
     //It is time to return data if we reach here so reset decimationCounter for future
     decimationCounter = 0;
 
-    std::complex<float> output = {0.0f, 0.0f};
+    float sumI = 0.0f;
+    float sumQ = 0.0f;
 
-    // summation of taps multiplied by history.
-    for (int i = 0; i < taps.size(); i++) {
-        output += taps[i] * history.get(i);
+    //Start with the newest sample (the position before the next write)
+    int index = history.getWriteIndex() - 1;
+
+    if (index < 0) {
+        index = history.getCapacity() - 1;
     }
 
-    return output;
+    // summation of taps multiplied by history.
+    //Walk backward through the circular buffer without using modulo for every tap
+    for (size_t i = 0; i < taps.size(); i++) {
+        const std::complex<float>& value = history.getAtIndex(index);
+        const float tap = taps[i];
+
+        sumI += tap * value.real();
+        sumQ += tap * value.imag();
+
+        index--;
+
+        if (index < 0) {
+            index = history.getCapacity() - 1;
+        }
+    }
+
+    return std::complex<float>(sumI, sumQ);
 }

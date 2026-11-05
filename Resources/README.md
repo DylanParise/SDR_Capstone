@@ -13,11 +13,13 @@ SDRTest
 Demodulator
 }
 
-In Progress: **DemodulatorTest**
+In Progress: 
 
 Not Started:{
 
+Ethernet
 Main
+
 }
 
 ********************************************************************************
@@ -30,3 +32,7 @@ FIR Filter: https://ieeexplore.ieee.org/document/7955680, https://github.com/str
 Tuning: https://www.g0kla.com/sdr/tutorials/sdr_tutorial6.php
 Demodulation: https://lumi-star.com/feeds/blog/frequency-modulation-demodulation, https://wiki.gnuradio.org/index.php/Quadrature_Demod, https://pysdr.org/content/rds
 Test Data: https://www.sdrangel.org/iq-files/
+Ethernet: https://github.com/wjl/raw_ethernet/blob/master/Raw_Ethernet.c%2B%2B
+DC Blocker: https://www.mathworks.com/help/dsp/ref/dcblocker.html
+De-emphasis:https://www.geeksforgeeks.org/electronics-engineering/pre-emphasis-and-de-emphasis/
+WAV Reader: https://stackoverflow.com/questions/13660777/c-reading-the-data-part-of-a-wav-file

@@ -99,7 +99,10 @@ void StereoDecoder::updatePLL(float pilot) {
         pllPhase + pllAlpha * phaseError;
 
     // Generate 38 kHz carrier
-    carrier38kSample = std::cos(
+    // The PLL locks so that pilot = cos(phase). Broadcast FM sends the
+    // pilot as sin(wt) and L-R on sin(2wt), so phase = wt - pi/2 and the
+    // matching carrier is sin(2wt) = -sin(2 * phase).
+    carrier38kSample = -std::sin(
         2.0f * correctedPhase
     );
 
