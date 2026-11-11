@@ -1,0 +1,2 @@
+/usr/bin/ar qc libsdr_core.a CMakeFiles/sdr_core.dir/src/Buffer.cpp.o CMakeFiles/sdr_core.dir/src/Filter.cpp.o CMakeFiles/sdr_core.dir/src/TapGenerator.cpp.o CMakeFiles/sdr_core.dir/src/Tuner.cpp.o CMakeFiles/sdr_core.dir/src/Demodulator.cpp.o CMakeFiles/sdr_core.dir/src/DCBlocker.cpp.o CMakeFiles/sdr_core.dir/src/Deemphasis.cpp.o CMakeFiles/sdr_core.dir/src/StereoDecoder.cpp.o CMakeFiles/sdr_core.dir/src/IqWavReader.cpp.o CMakeFiles/sdr_core.dir/src/AudioWavWriter.cpp.o
+/usr/bin/ranlib libsdr_core.a

@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/BufferTest.dir/src/Tests/BufferTest.cpp.o -o BufferTest  libsdr_core.a 

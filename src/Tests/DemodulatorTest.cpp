@@ -2,6 +2,9 @@
 #include <complex>
 #include <cmath>
 #include "../Demodulator.h"
+#include "../MathConstants.h"
+
+using sdr::PI_F;
 
 int main() {
 
@@ -29,11 +32,11 @@ int main() {
         }
 
         // Update phase for the next sample
-        phase += 2.0f * 3.14159265f * testFrequency / sampleRate;
+        phase += 2.0f * PI_F * testFrequency / sampleRate;
 
         // Keep phase between -pi and pi
-        if (phase > 3.14159265f) {
-            phase -= 2.0f * 3.14159265f;
+        if (phase > PI_F) {
+            phase -= 2.0f * PI_F;
         }
     }
 
@@ -42,5 +45,12 @@ int main() {
     std::cout << "Expected Frequency: " << testFrequency << " Hz\n";
     std::cout << "Average Error: " << averageError << " Hz\n";
 
+    // Fail (non-zero exit) so CTest can catch a regression
+    if (averageError > 1.0f) {
+        std::cout << "Demodulator test FAILED\n";
+        return 1;
+    }
+
+    std::cout << "Demodulator test passed!\n";
     return 0;
 }

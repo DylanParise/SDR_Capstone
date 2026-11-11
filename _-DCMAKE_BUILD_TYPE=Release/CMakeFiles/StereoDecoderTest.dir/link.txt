@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/StereoDecoderTest.dir/src/Tests/StereoDecoderTest.cpp.o -o StereoDecoderTest  libsdr_core.a 

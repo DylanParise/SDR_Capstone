@@ -1,5 +1,6 @@
 #include "Demodulator.h"
 #include <cmath>
+#include "MathConstants.h"
 
 Demodulator::Demodulator(float sampleRate)
     : previousSample(0.0f, 0.0f),
@@ -19,7 +20,7 @@ float Demodulator::process(std::complex<float> sample) {
 
     float phaseDifference = std::arg(difference);
 
-    float frequency = phaseDifference * sampleRate / (2.0f * 3.14159265f);
+    float frequency = phaseDifference * sampleRate / (2.0f * sdr::PI_F);
 
     previousSample = sample;
 

@@ -1,0 +1,12 @@
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/sdr_core.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/SDR_Capstone.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/BufferTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/TapGeneratorTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/FilterTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/TunerTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/DemodulatorTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/StereoDecoderTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/SDRTest.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/test.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/edit_cache.dir
+/mnt/c/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone/ -DCMAKE_BUILD_TYPE=Release/CMakeFiles/rebuild_cache.dir

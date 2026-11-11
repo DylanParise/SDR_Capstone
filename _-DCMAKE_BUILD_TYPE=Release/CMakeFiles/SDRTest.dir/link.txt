@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/SDRTest.dir/src/Tests/SDRTest.cpp.o -o SDRTest  libsdr_core.a 

@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/SDR_Capstone.dir/main.cpp.o -o SDR_Capstone  libsdr_core.a 

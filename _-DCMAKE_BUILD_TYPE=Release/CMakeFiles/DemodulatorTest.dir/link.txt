@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/DemodulatorTest.dir/src/Tests/DemodulatorTest.cpp.o -o DemodulatorTest  libsdr_core.a 

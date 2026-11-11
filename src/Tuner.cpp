@@ -1,5 +1,9 @@
 #include "Tuner.h"
 #include <cmath>
+#include "MathConstants.h"
+
+using sdr::PI;
+using sdr::PI_F;
 
 
 Tuner::Tuner(float centerFrequency, float tunedFrequency, float sampleRate) {
@@ -8,7 +12,7 @@ Tuner::Tuner(float centerFrequency, float tunedFrequency, float sampleRate) {
     this->sampleRate = sampleRate;
     this->phase = 0.0;
     this->frequencyOffset = tunedFrequency-centerFrequency;
-    this->phaseIncrement = (2.0 * M_PI * frequencyOffset) / sampleRate;
+    this->phaseIncrement = (2.0 * PI * frequencyOffset) / sampleRate;
 }
 
 
@@ -27,7 +31,7 @@ void Tuner::setTunedFrequency(float tunedFrequency) {
         tunedFrequency - centerFrequency;
 
     this->phaseIncrement =
-        (2.0 * M_PI * frequencyOffset) / sampleRate;
+        (2.0 * PI * frequencyOffset) / sampleRate;
 }
 
 //rotating complex oscillator
@@ -37,8 +41,8 @@ std::complex<float> Tuner::getOscillator() {
 
     phase += phaseIncrement;
     // Keep phase bounded: otherwise float loses precision over millions of samples.
-    if (phase > static_cast<float>(M_PI)) phase -= static_cast<float>(2.0 * M_PI);
-    else if (phase < -static_cast<float>(M_PI)) phase += static_cast<float>(2.0 * M_PI);
+    if (phase > PI_F) phase -= 2.0f * PI_F;
+    else if (phase < -PI_F) phase += 2.0f * PI_F;
 
     return oscillator;
 }

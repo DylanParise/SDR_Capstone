@@ -1,12 +1,14 @@
-
+// Keep assert() active even in Release builds, where CMake defines NDEBUG.
+#undef NDEBUG
 #include <iostream>
 #include <cmath>
 #include <cassert>
 #include <optional>
 #include "../StereoDecoder.h"
+#include "../MathConstants.h"
 
 constexpr float SAMPLE_RATE = 250000.0f;
-constexpr double PI = 3.14159265358979323846;
+constexpr double PI = sdr::PI;
 
 // Test a frequency through either filter
 float testFrequency(float frequency, bool testPilot) {

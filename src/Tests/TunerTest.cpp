@@ -1,8 +1,13 @@
+// Keep assert() active even in Release builds, where CMake defines NDEBUG.
+#undef NDEBUG
 #include <iostream>
 #include <cassert>
 #include <cmath>
 #include <complex>
 #include "../Tuner.h"
+#include "../MathConstants.h"
+
+using sdr::PI;
 
 int main() {
 
@@ -14,7 +19,7 @@ int main() {
 
     for (int n = 0; n < 10; n++) {
 
-        float signalPhase = (2.0 * M_PI * signalFrequency * n) / sampleRate;
+        float signalPhase = (2.0 * PI * signalFrequency * n) / sampleRate;
 
         std::complex<float> inputSample(
             cos(signalPhase),
@@ -41,7 +46,7 @@ int main() {
     for (int n = 0; n < 10; n++) {
 
         float signalPhase =
-            (2.0 * M_PI * negativeSignalFrequency * n)
+            (2.0 * PI * negativeSignalFrequency * n)
             / negativeSampleRate;
 
         std::complex<float> inputSample(
@@ -74,7 +79,7 @@ int main() {
 
     // Check new phase increment
     float expectedNewPhaseIncrement =
-        (2.0 * M_PI * 300000) / 1000000;
+        (2.0 * PI * 300000) / 1000000;
 
     assert(std::abs(
         setterTest.getPhaseIncrement() - expectedNewPhaseIncrement

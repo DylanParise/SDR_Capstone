@@ -8,6 +8,7 @@
 #include "../StereoDecoder.h"
 #include "../IqWavReader.h"
 #include "../AudioWavWriter.h"
+#include "../MathConstants.h"
 
 #include <algorithm>
 #include <array>
@@ -31,7 +32,7 @@ constexpr uint32_t AUDIO_RATE = 50000;
 constexpr float DEEMPHASIS_US = 50.0f;
 constexpr float AUDIO_GAIN = 0.85f / 75000.0f;
 
-constexpr double PI = 3.14159265358979323846;
+constexpr double PI = sdr::PI;
 constexpr int FFT_SIZE = 8192;
 
 const std::string INPUT_FILE =

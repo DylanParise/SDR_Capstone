@@ -1,3 +1,5 @@
+// Keep assert() active even in Release builds, where CMake defines NDEBUG.
+#undef NDEBUG
 #include <iostream>
 #include <cassert>
 #include <cmath>

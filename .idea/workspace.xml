@@ -21,12 +21,13 @@
     <generated>
       <config projectName="SDR_Capstone" targetName="TapGeneratorTest" />
       <config projectName="SDR_Capstone" targetName="SDRTest" />
+      <config projectName="SDR_Capstone" targetName="sdr_core" />
       <config projectName="SDR_Capstone" targetName="FilterTest" />
       <config projectName="SDR_Capstone" targetName="TunerTest" />
-      <config projectName="SDR_Capstone" targetName="DemodulatorTest.cpp" />
-      <config projectName="SDR_Capstone" targetName="StereoDecoderTest.cpp" />
+      <config projectName="SDR_Capstone" targetName="StereoDecoderTest" />
       <config projectName="SDR_Capstone" targetName="SDR_Capstone" />
       <config projectName="SDR_Capstone" targetName="BufferTest" />
+      <config projectName="SDR_Capstone" targetName="DemodulatorTest" />
     </generated>
   </component>
   <component name="CMakeSettings" AUTO_RELOAD="true">
@@ -37,6 +38,19 @@
   <component name="ChangeListManager">
     <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/AudioWavWriter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/AudioWavWriter.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Demodulator.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Demodulator.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/StereoDecoder.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/StereoDecoder.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TapGenerator.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/TapGenerator.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/BufferTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/BufferTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/DemodulatorTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/DemodulatorTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/FilterTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/FilterTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/StereoDecoderTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/StereoDecoderTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/TapGeneratorTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TapGeneratorTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/TunerTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TunerTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tuner.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tuner.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,6 +62,19 @@
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
   <component name="Git.Settings">
+    <favorite-branches>
+      <branch-storage>
+        <map>
+          <entry type="LOCAL">
+            <value>
+              <list>
+                <branch-info repo="$PROJECT_DIR$" source="Tuner" />
+              </list>
+            </value>
+          </entry>
+        </map>
+      </branch-storage>
+    </favorite-branches>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
@@ -83,6 +110,7 @@
     "CMake Application.StereoDecoderTest.cpp.executor": "Run",
     "CMake Application.TapGeneratorTest.executor": "Run",
     "CMake Application.TunerTest.executor": "Run",
+    "CTest Application.All CTest.executor": "Run",
     "CidrDebugProfileConversion": "true",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.RadMigrateCodeStyle": "true",
@@ -94,6 +122,7 @@
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
+    "ctest.advertisement.all.test.configuration.is.created": "true",
     "git-widget-placeholder": "Tuner",
     "ignore.virus.scanning.warn.message": "true",
     "last_opened_file_path": "C:/Users/dylan/OneDrive/Documents/GitHub/SDR_Capstone",
@@ -117,8 +146,28 @@
       <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone\src" />
     </key>
   </component>
-  <component name="RunManager" selected="CMake Application.SDRTest">
+  <component name="RunManager" selected="CTest Application.All CTest">
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="BufferTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="BufferTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="BufferTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BufferTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="BufferTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="BufferTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DemodulatorTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="DemodulatorTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="DemodulatorTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
@@ -133,12 +182,32 @@
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="FilterTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="FilterTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="FilterTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SDRTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="SDRTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="SDRTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="SDRTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="SDRTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="SDRTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
     <configuration name="SDR_Capstone" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="SDR_Capstone" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="SDR_Capstone">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SDR_Capstone" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="SDR_Capstone" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="SDR_Capstone">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StereoDecoderTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="StereoDecoderTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="StereoDecoderTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
@@ -153,25 +222,43 @@
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="TapGeneratorTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TapGeneratorTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TapGeneratorTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="TunerTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TunerTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TunerTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+    <configuration name="TunerTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TunerTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TunerTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="sdr_core" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="sdr_core" CONFIG_NAME="Debug">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All CTest" type="CTestRunConfiguration" factoryName="CTestRun" PROGRAM_PARAMS="--extra-verbose" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" WORKING_DIR="file://$CMakeCurrentLocalGenerationDir$" PASS_PARENT_ENVS_2="true" RUN_PATH="$CTestCurrentExecutableName$" EXPLICIT_BUILD_TARGET_NAME="all" TEST_MODE="SUITE_TEST">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+        <option name="BeforeTestRunTask" enabled="true" />
+      </method>
+    </configuration>
     <list>
       <item itemvalue="CMake Application.BufferTest" />
-      <item itemvalue="CMake Application.DemodulatorTest.cpp" />
+      <item itemvalue="CMake Application.DemodulatorTest" />
       <item itemvalue="CMake Application.FilterTest" />
       <item itemvalue="CMake Application.SDR_Capstone" />
+      <item itemvalue="CMake Application.sdr_core" />
       <item itemvalue="CMake Application.SDRTest" />
-      <item itemvalue="CMake Application.StereoDecoderTest.cpp" />
+      <item itemvalue="CMake Application.StereoDecoderTest" />
       <item itemvalue="CMake Application.TapGeneratorTest" />
       <item itemvalue="CMake Application.TunerTest" />
+      <item itemvalue="CTest Application.All CTest" />
     </list>
   </component>
   <component name="SelectedDebugProfileService"><![CDATA[{
@@ -220,20 +307,13 @@
     },
     {
       "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.DemodulatorTest.cpp",
-        "cmake": "CMakeBuildProfile:Debug"
-      },
-      "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
-    },
-    {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.StereoDecoderTest.cpp",
+        "##RUN_CONFIGURATION##": "CTest Application.All CTest",
         "cmake": "CMakeBuildProfile:Debug"
       },
       "second": "bf6c24d5-1a00-4fa1-b489-78c106432341"
     }
   ],
-  "modificationCount": 19
+  "modificationCount": 37
 }]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">

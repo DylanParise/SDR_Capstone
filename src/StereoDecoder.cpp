@@ -1,6 +1,7 @@
 
 #include "StereoDecoder.h"
 #include "TapGenerator.h"
+#include "MathConstants.h"
 
 #include <algorithm>
 #include <cmath>
@@ -8,7 +9,7 @@
 
 namespace {
 
-constexpr float PI = 3.14159265358979323846f;
+constexpr float PI = sdr::PI_F;
 
 // Generate band-pass taps for the 19 kHz pilot
 std::vector<float> createPilotTaps(float sampleRate) {

@@ -1,5 +1,8 @@
 #include "TapGenerator.h"
 #include <cmath>
+#include "MathConstants.h"
+
+using sdr::PI;
 
 std::vector<float> TapGenerator::lowPass(
     int numTaps,
@@ -18,11 +21,11 @@ std::vector<float> TapGenerator::lowPass(
             taps[n] = 2 * fc;
         }
         else {
-            taps[n] = sin(2 * M_PI * fc * (n - M))
-                      / (M_PI * (n - M));
+            taps[n] = sin(2 * PI * fc * (n - M))
+                      / (PI * (n - M));
         }
 
-        float window = 0.54 - 0.46 * cos((2 * M_PI * n) / (numTaps - 1));
+        float window = 0.54 - 0.46 * cos((2 * PI * n) / (numTaps - 1));
         taps[n] = taps[n] * window;
     }
 
