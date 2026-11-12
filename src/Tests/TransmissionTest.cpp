@@ -11,6 +11,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <complex>
 #include <cstdint>
@@ -19,6 +20,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string>
+#include <thread>
 
 constexpr float INPUT_RATE = 4000000.0f;
 constexpr float FIRST_RATE = 1000000.0f;
@@ -27,7 +29,7 @@ constexpr uint32_t AUDIO_RATE = 50000;
 
     constexpr float TUNE_OFFSET_HZ = 1527500.0f;
 constexpr float DEEMPHASIS_US = 50.0f;
-constexpr float AUDIO_GAIN = 0.85f / 75000.0f;
+constexpr float AUDIO_GAIN = 0.1f / 75000.0f;
 
 constexpr double PI = 3.14159265358979323846;
 
@@ -40,6 +42,10 @@ const std::string INPUT_FILE =
 
 int main() {
     try {
+        uint64_t count = 0;
+        auto next = std::chrono::steady_clock::now();
+        const auto period = std::chrono::nanoseconds(1'000'000'000LL / AUDIO_RATE);
+
         IqWavReader reader(INPUT_FILE);
 
         if (reader.getSampleRate() !=
@@ -191,14 +197,22 @@ int main() {
             float rightPCM =
                 rightOut->real() * AUDIO_GAIN;
 
+            static auto t0 = std::chrono::steady_clock::now();
+            if (count % 48828 == 0 && count > 0) {
+                double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+                std::cout << "rate: " << count / secs << " samples/s\n";
+            }
+
 
             // add sample to ethernet buffer
             ethernet.addSample(leftPCM, rightPCM);
+            next += period;
+            if (++count % 48 == 0) std::this_thread::sleep_until(next);
         }
 
         return 0;
     } catch (const std::exception& e) {
-        std::cerr << "SDR test failed: " << e.what() << '\n';
+        std::cerr << "Transmission test failed: " << e.what() << '\n';
 
         return 1;
     }

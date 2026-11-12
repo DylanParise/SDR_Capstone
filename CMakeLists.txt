@@ -93,7 +93,7 @@ add_executable(StereoDecoderTest.cpp
         src/StereoDecoder.h
 )
 
-add_executable(TransmissionTest
+add_executable(TransmissionTest.cpp
         src/Tests/TransmissionTest.cpp
         src/Tuner.cpp
         src/filter.cpp
@@ -111,3 +111,6 @@ add_executable(TransmissionTest
         src/EthernetTransmitter.cpp
         src/EthernetTransmitter.h
 )
+if (WIN32)
+    target_link_libraries(TransmissionTest.cpp ws2_32)
+endif()

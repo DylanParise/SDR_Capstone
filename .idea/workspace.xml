@@ -21,28 +21,28 @@
     <generated>
       <config projectName="SDR_Capstone" targetName="TapGeneratorTest" />
       <config projectName="SDR_Capstone" targetName="SDRTest" />
+      <config projectName="SDR_Capstone" targetName="TransmissionTest.cpp" />
       <config projectName="SDR_Capstone" targetName="FilterTest" />
       <config projectName="SDR_Capstone" targetName="TunerTest" />
       <config projectName="SDR_Capstone" targetName="DemodulatorTest.cpp" />
       <config projectName="SDR_Capstone" targetName="StereoDecoderTest.cpp" />
       <config projectName="SDR_Capstone" targetName="SDR_Capstone" />
-      <config projectName="SDR_Capstone" targetName="TransmissionTest" />
       <config projectName="SDR_Capstone" targetName="BufferTest" />
     </generated>
   </component>
   <component name="CMakeSettings" AUTO_RELOAD="true">
     <configurations>
+      <configuration PROFILE_NAME="Release" ENABLED="true" CONFIG_NAME="Release" />
       <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/EthernetTransmitter.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" afterDir="false" />
+    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="added transmisison">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,7 +52,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Release" />
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
@@ -106,6 +106,7 @@
     "CMake Application.SDR_Capstone.executor": "Run",
     "CMake Application.StereoDecoderTest.cpp.executor": "Run",
     "CMake Application.TapGeneratorTest.executor": "Run",
+    "CMake Application.TransmissionTest.cpp.executor": "Run",
     "CMake Application.TunerTest.executor": "Run",
     "CidrDebugProfileConversion": "true",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -129,7 +130,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "advanced.settings"
+    "settings.editor.selected.configurable": "CMakeSettings"
   }
 }]]></component>
   <component name="RecentsManager">
@@ -143,7 +144,7 @@
       <recent name="C:\Users\dylan\OneDrive\Documents\GitHub\SDR_Capstone\src" />
     </key>
   </component>
-  <component name="RunManager" selected="C/C++ File.TransmissionTest.cpp">
+  <component name="RunManager" selected="CMake Application.TransmissionTest.cpp">
     <configuration name="BufferTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="BufferTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="BufferTest">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -179,12 +180,17 @@
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
-    <configuration name="TransmissionTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TransmissionTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TransmissionTest">
+    <configuration name="TransmissionTest.cpp" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TransmissionTest.cpp" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TransmissionTest.cpp">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
     <configuration name="TunerTest" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="SDR_Capstone" TARGET_NAME="TunerTest" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="SDR_Capstone" RUN_TARGET_NAME="TunerTest">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
@@ -204,21 +210,42 @@
       <item itemvalue="CMake Application.SDRTest" />
       <item itemvalue="CMake Application.StereoDecoderTest.cpp" />
       <item itemvalue="CMake Application.TapGeneratorTest" />
-      <item itemvalue="CMake Application.TransmissionTest" />
+      <item itemvalue="CMake Application.TransmissionTest.cpp" />
       <item itemvalue="CMake Application.TunerTest" />
     </list>
   </component>
-  <component name="SelectedDebugProfileService">{
-  &quot;profileIdByStamp&quot;: [
+  <component name="SelectedDebugProfileService"><![CDATA[{
+  "profileIdByStamp": [
     {
-      &quot;first&quot;: {
-        &quot;##RUN_CONFIGURATION##&quot;: &quot;C/C++ File.TransmissionTest.cpp&quot;
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.SDRTest",
+        "cmake": "CMakeBuildProfile:Debug"
       },
-      &quot;second&quot;: &quot;a5587c78-2da5-422f-8fff-2e4e2f0f269e&quot;
+      "second": "a5587c78-2da5-422f-8fff-2e4e2f0f269e"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.TransmissionTest.cpp",
+        "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "a5587c78-2da5-422f-8fff-2e4e2f0f269e"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "C/C++ File.TransmissionTest.cpp"
+      },
+      "second": "a5587c78-2da5-422f-8fff-2e4e2f0f269e"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.TransmissionTest.cpp",
+        "cmake": "CMakeBuildProfile:Release"
+      },
+      "second": "a5587c78-2da5-422f-8fff-2e4e2f0f269e"
     }
   ],
-  &quot;modificationCount&quot;: 25
-}</component>
+  "modificationCount": 33
+}]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="" />
@@ -237,6 +264,10 @@
     <isAutomaticFoundErrors value="true" />
     <isAutomaticReloadCMake value="true" />
     <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="added transmisison" />
+    <option name="LAST_COMMIT_MESSAGE" value="added transmisison" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
