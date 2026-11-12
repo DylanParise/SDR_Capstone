@@ -37,11 +37,8 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="added transmisison">
+    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="fixed transmission test, test worked as intended">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -267,7 +264,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="added transmisison" />
-    <option name="LAST_COMMIT_MESSAGE" value="added transmisison" />
+    <MESSAGE value="fixed transmission test, test worked as intended" />
+    <option name="LAST_COMMIT_MESSAGE" value="fixed transmission test, test worked as intended" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

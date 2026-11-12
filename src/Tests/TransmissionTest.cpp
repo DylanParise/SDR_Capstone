@@ -37,7 +37,7 @@ const std::string INPUT_FILE =
     "../bfm.2021-12-16T14_23_16_147.wav";
 
 // ============================================================
-// Main Transmission Test
+// Main Transmission Test - NOTE: USE A RELEASE BUILD ON CLION OR ELSE IT MAY NOT WORK AS INTENDED
 // ============================================================
 
 int main() {
