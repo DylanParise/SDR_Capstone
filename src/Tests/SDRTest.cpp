@@ -537,7 +537,7 @@ int main() {
             );
         }
 
-        AudioWavWriter writer(
+        EthernetTransmitter writer(
             OUTPUT_FILE, AUDIO_RATE, 2
         );
 

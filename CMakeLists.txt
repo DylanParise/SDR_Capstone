@@ -74,7 +74,6 @@ add_executable(DemodulatorTest.cpp
 
 
 )
-
 add_executable(StereoDecoderTest.cpp
         src/Tests/StereoDecoderTest.cpp
         src/Tuner.cpp
@@ -92,4 +91,23 @@ add_executable(StereoDecoderTest.cpp
         src/AudioWavWriter.h
         src/StereoDecoder.cpp
         src/StereoDecoder.h
+)
+
+add_executable(TransmissionTest
+        src/Tests/TransmissionTest.cpp
+        src/Tuner.cpp
+        src/filter.cpp
+        src/Buffer.cpp
+        src/TapGenerator.cpp
+        src/Demodulator.cpp
+        src/DCBlocker.cpp
+        src/DCBlocker.h
+        src/Deemphasis.cpp
+        src/Deemphasis.h
+        src/IqWavReader.cpp
+        src/IqWavReader.h
+        src/StereoDecoder.cpp
+        src/StereoDecoder.h
+        src/EthernetTransmitter.cpp
+        src/EthernetTransmitter.h
 )
