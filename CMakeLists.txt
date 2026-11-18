@@ -7,12 +7,12 @@ set(CMAKE_CXX_STANDARD 17)
 add_executable(SDR_Capstone
         main.cpp
         src/Buffer.cpp
-        src/filter.cpp
-        src/filter.h
-        src/demodulator.cpp
-        src/demodulator.h
-        src/tuner.cpp
-        src/tuner.h
+        src/Filter.cpp
+        src/Filter.h
+        src/Demodulator.cpp
+        src/Demodulator.h
+        src/Tuner.cpp
+        src/Tuner.h
         src/TapGenerator.cpp
         src/TapGenerator.h
         src/DCBlocker.cpp
@@ -38,7 +38,7 @@ add_executable(TapGeneratorTest
 
 add_executable(FilterTest
         src/Tests/FilterTest.cpp
-        src/filter.cpp
+        src/Filter.cpp
         src/Buffer.cpp
 )
 add_executable(TunerTest
@@ -48,7 +48,7 @@ add_executable(TunerTest
 add_executable(SDRTest
         src/Tests/SDRTest.cpp
         src/Tuner.cpp
-        src/filter.cpp
+        src/Filter.cpp
         src/Buffer.cpp
         src/TapGenerator.cpp
         src/Demodulator.cpp
@@ -63,21 +63,21 @@ add_executable(SDRTest
         src/StereoDecoder.cpp
         src/StereoDecoder.h
 )
-add_executable(DemodulatorTest.cpp
+add_executable(DemodulatorTest
         src/Tests/DemodulatorTest.cpp
         src/Demodulator.cpp
         src/Tuner.cpp
-        src/filter.cpp
+        src/Filter.cpp
         src/Buffer.cpp
         src/TapGenerator.cpp
 
 
 
 )
-add_executable(StereoDecoderTest.cpp
+add_executable(StereoDecoderTest
         src/Tests/StereoDecoderTest.cpp
         src/Tuner.cpp
-        src/filter.cpp
+        src/Filter.cpp
         src/Buffer.cpp
         src/TapGenerator.cpp
         src/Demodulator.cpp
@@ -93,10 +93,10 @@ add_executable(StereoDecoderTest.cpp
         src/StereoDecoder.h
 )
 
-add_executable(TransmissionTest.cpp
+add_executable(TransmissionTest
         src/Tests/TransmissionTest.cpp
         src/Tuner.cpp
-        src/filter.cpp
+        src/Filter.cpp
         src/Buffer.cpp
         src/TapGenerator.cpp
         src/Demodulator.cpp
@@ -111,6 +111,11 @@ add_executable(TransmissionTest.cpp
         src/EthernetTransmitter.cpp
         src/EthernetTransmitter.h
 )
+
 if (WIN32)
-    target_link_libraries(TransmissionTest.cpp ws2_32)
+    target_link_libraries(TransmissionTest ws2_32)
+endif()
+
+if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm")
+    target_compile_options(TransmissionTest PRIVATE -mcpu=cortex-a72 -ffast-math)
 endif()

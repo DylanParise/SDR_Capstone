@@ -6,8 +6,8 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
-#include <winsock2.h>
-#include <ws2tcpip.h>
+//#include <winsock2.h>
+//#include <ws2tcpip.h>
 #include <iostream>
 
 // Constructor
@@ -18,13 +18,28 @@ EthernetTransmitter::EthernetTransmitter(uint8_t packetHeader, uint16_t packetSi
 
     audioBuffer.push_back(packetHeader); // put first byte in
 
-    WSADATA wsa;
+    #ifdef _WIN32
+        WSADATA wsa;
+        if (WSAStartup(MAKEWORD(2,2), &wsa) != 0) throw std::runtime_error("WSAStartup failed");
+    #endif
+
+
+    s = socket(AF_INET, SOCK_DGRAM, 0);
+    if (s == INVALID_SOCKET) throw std::runtime_error("socket() failed");
+
+    std::memset(&dest, 0, sizeof dest);
+    dest.sin_family = AF_INET;
+    dest.sin_port = htons(1234);
+    if (inet_pton(AF_INET, "192.168.1.128", &dest.sin_addr) != 1) throw std::runtime_error("bad IP");
+
+
+    /*WSADATA wsa;
     if (WSAStartup(MAKEWORD(2,2), &wsa) != 0) throw std::runtime_error("WSAStartup failed"); // required
 
     s = socket(AF_INET, SOCK_DGRAM, 0);
     dest.sin_family = AF_INET;
     dest.sin_port = htons(1234);
-    if (inet_pton(AF_INET, "192.168.1.128", &dest.sin_addr) != 1) throw std::runtime_error("bad IP");
+    if (inet_pton(AF_INET, "192.168.1.128", &dest.sin_addr) != 1) throw std::runtime_error("bad IP");*/
 }
 
 // add audio sample to buffer
@@ -65,7 +80,7 @@ void EthernetTransmitter:: addSample(float sampleLeft, float sampleRight) {
 
         audioBuffer.clear();
         audioBuffer.push_back(packetHeader);
-        if (r == SOCKET_ERROR) std::cerr << "sendto() failed: " << WSAGetLastError() << std::endl;
+        //if (r == SOCKET_ERROR) std::cerr << "sendto() failed: " << WSAGetLastError() << std::endl;
     }
 }
 

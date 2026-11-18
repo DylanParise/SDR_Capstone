@@ -5,13 +5,32 @@
 #include <cstdint>
 #include <array>
 #include <vector>
-#include <winsock2.h>
+#include <cstring>
+
+#ifdef _WIN32
+    #include <winsock2.h>
+    #include <ws2tcpip.h>
+    using socket_t = SOCKET;
+    #define CLOSE_SOCKET closesocket
+    inline int lastSocketError() { return WSAGetLastError(); }
+#else
+    #include <sys/socket.h>
+    #include <netinet/in.h>
+    #include <arpa/inet.h>
+    #include <unistd.h>
+    #include <cerrno>
+    using socket_t = int;
+    #define INVALID_SOCKET (-1)
+    #define SOCKET_ERROR   (-1)
+    #define CLOSE_SOCKET   close
+    inline int lastSocketError() { return errno; }
+#endif
 
 class EthernetTransmitter {
 private:
     bool enabled;
 
-    SOCKET s;
+    socket_t s;
     sockaddr_in dest{};
 
     uint8_t packetHeader; // custom first byte header in the ethernet packet (our fpga takes 0x01 for audio or 0x02 for control to be valid)
