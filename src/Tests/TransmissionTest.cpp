@@ -198,16 +198,23 @@ int main() {
                 rightOut->real() * AUDIO_GAIN;
 
             static auto t0 = std::chrono::steady_clock::now();
-            if (count % 48828 == 0 && count > 0) {
-                double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
-                std::cout << "rate: " << count / secs << " samples/s\n";
+            static auto tLast = std::chrono::steady_clock::now();
+            static uint64_t cLast = 0;
+            if (count % AUDIO_RATE == 0 && count > 0) {
+                //double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+                //std::cout << "rate: " << count / secs << " samples/s\n";
+
+                auto now = std::chrono::steady_clock::now();
+                double secs = std::chrono::duration<double>(now - tLast).count();
+                std::cout << "rate: " << (count - cLast) / secs << " samples/s\n";
+                tLast = now; cLast = count;
             }
 
 
             // add sample to ethernet buffer
             ethernet.addSample(leftPCM, rightPCM);
             next += period;
-            if (++count % 48 == 0) std::this_thread::sleep_until(next);
+            if (++count % 50 == 0) std::this_thread::sleep_until(next);
         }
 
         return 0;
