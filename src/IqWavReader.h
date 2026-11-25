@@ -25,6 +25,8 @@ public:
     uint64_t getSamplesRead() const;
 
     bool readSample(std::complex<float>& sample);
+
+    bool readRawSample(int16_t &i, int16_t &q);
 };
 
 #endif // SDR_CAPSTONE_IQWAVREADER_H

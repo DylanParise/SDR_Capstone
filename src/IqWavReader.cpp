@@ -165,3 +165,17 @@ bool IqWavReader::readSample(std::complex<float>& sample) {
 
     return true;
 }
+
+// read next iq sample but dont convert to float
+bool IqWavReader::readRawSample(int16_t &i, int16_t &q) {
+    if (samplesRead >= getTotalSamples()) {
+        return false;
+    }
+
+    i = static_cast<int16_t>(readU16(input));
+    q = static_cast<int16_t>(readU16(input));
+
+    samplesRead++;
+
+    return true;
+}

@@ -35,7 +35,7 @@ constexpr double PI = 3.14159265358979323846;
 constexpr int FFT_SIZE = 8192;
 
 const std::string INPUT_FILE =
-    "../bfm.2021-12-16T14_23_16_147.wav";
+    "../bfm.wav";
 
 const std::string OUTPUT_FILE =
     "SDR_Stereo_RAHHHH2.wav";

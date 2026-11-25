@@ -21,20 +21,25 @@
 #include <stdexcept>
 #include <string>
 #include <thread>
+#include <filesystem>
 
 constexpr float INPUT_RATE = 4000000.0f;
 constexpr float FIRST_RATE = 1000000.0f;
 constexpr float IQ_RATE = 250000.0f;
 constexpr uint32_t AUDIO_RATE = 50000;
 
-    constexpr float TUNE_OFFSET_HZ = 1527500.0f;
 constexpr float DEEMPHASIS_US = 50.0f;
 constexpr float AUDIO_GAIN = 0.1f / 75000.0f;
 
 constexpr double PI = 3.14159265358979323846;
 
 const std::string INPUT_FILE =
-    "../bfm.2021-12-16T14_23_16_147.wav";
+    "../bfm.wav";
+
+
+// test
+constexpr size_t PAIRS_PER_PACKET = 367; // how many i+q pairs in a 1468 byte eth packet. each i+q is 32 bit aka 4 byte so 1468/4
+constexpr uint64_t MAX_BACKLOG = 32000; // how many samples you can be behind in sending before it just skips ahead to live (32000/4000000) = ~8ms lag until it skips ahead
 
 // ============================================================
 // Main Transmission Test - NOTE: USE A RELEASE BUILD ON CLION OR ELSE IT MAY NOT WORK AS INTENDED
@@ -56,9 +61,10 @@ int main() {
             );
             }
 
-        EthernetTransmitter ethernet(1, 1468);
+        EthernetTransmitter iqStream(3, 1468); // iq streamer
+        EthernetTransmitter audioStream(1, 1468); // audio sample packets
 
-        // Digital tuner
+        /*// Digital tuner
         Tuner tuner(
             0.0f, TUNE_OFFSET_HZ, INPUT_RATE
         );
@@ -77,7 +83,7 @@ int main() {
                 201, 95000.0f, FIRST_RATE
             ),
             4
-        );
+        );*/
 
         // FM demodulation and DC blocking
         Demodulator demodulator(IQ_RATE);
@@ -115,9 +121,78 @@ int main() {
         double sumSquares = 0.0;
         double differenceSquares = 0.0;
 
-        std::complex<float> iq;
 
-        while (reader.readSample(iq)) {
+        // new code
+
+        // LOAD ENTIRE FM BROADCAST DATA SET INTO A VECTOR OF I & Q SAMPLES ONCE ON STARTUP
+        std::vector<int16_t> broadcastDataset;
+
+        broadcastDataset.reserve(reader.getTotalSamples()*2); // reserve space in memory for all the iq samples. one sample is consider 1 i and 1 q thats why i mult by 2 to have enough space for each i and each q
+
+        std::cout << "Reserved space for broadcast data set. Size: " << broadcastDataset.size() << std::endl;
+
+        int16_t i;
+        int16_t q;
+
+        while (reader.readRawSample(i, q)) {
+            broadcastDataset.push_back(i); // Add the next I sample
+            broadcastDataset.push_back(q); // Add the next Q sample
+        }
+
+        std::cout << "Loaded broadcast data set. Size: " << broadcastDataset.size() << std::endl;
+
+        // LIVE STREAM OF I/Q SAMPLES TO SEND OVER ETHERNET
+
+        using Clock = std::chrono::steady_clock;
+        const auto start = Clock::now();
+
+        size_t   pos = 0;            // position in the dataset (in pairs)
+        uint64_t pairsSent = 0;      // total pairs sent since start
+        uint64_t stalls = 0;         // times we fell too far behind
+
+        auto     lastReport = start;
+        uint64_t pairsAtLastReport = 0;
+
+        while (true) {
+            // How many pairs should have been sent by now
+            const double elapsed = std::chrono::duration<double>(Clock::now() - start).count();
+            const uint64_t due = static_cast<uint64_t>(elapsed * INPUT_RATE);
+
+            // If the Pi stalled (another process, SD card...), skip ahead instead of
+            // blasting a huge burst that would overflow the FPGA's FIFO
+            if (due > pairsSent + MAX_BACKLOG) {
+                pairsSent = due - MAX_BACKLOG;
+                stalls++;
+            }
+
+            // Send everything that's due
+            while (pairsSent < due) {
+                const size_t n = std::min(PAIRS_PER_PACKET, reader.getTotalSamples() - pos); // how many samples we need to send (if at end of samples then only send as many as we have remaining)
+                iqStream.sendIQPacket(&broadcastDataset[2 * pos], n);
+
+                pos += n;
+                pairsSent += n;
+                if (pos == reader.getTotalSamples()) pos = 0;   // loop back to the start of the file
+            }
+
+            // Once per second: report the actual rate
+            const auto now = Clock::now();
+            if (now - lastReport >= std::chrono::seconds(1)) {
+                const double secs = std::chrono::duration<double>(now - lastReport).count();
+                std::cout << "rate: " << (pairsSent - pairsAtLastReport) / secs
+                          << " pairs/s, stalls: " << stalls << '\n';
+                lastReport = now;
+                pairsAtLastReport = pairsSent;
+            }
+
+            // Sleep briefly; each wake-up sends ~2000 pairs (~5-6 packets)
+            std::this_thread::sleep_for(std::chrono::microseconds(500));
+        }
+
+
+        //std::complex<float> iq;
+
+        /*while (reader.readSample(iq)) {
 
             // Digital tuning
             auto tuned = tuner.tune(iq);
@@ -212,10 +287,10 @@ int main() {
 
 
             // add sample to ethernet buffer
-            ethernet.addSample(leftPCM, rightPCM);
+            ethernet.addAudioSample(leftPCM, rightPCM);
             next += period;
             if (++count % 50 == 0) std::this_thread::sleep_until(next);
-        }
+        }*/
 
         return 0;
     } catch (const std::exception& e) {
