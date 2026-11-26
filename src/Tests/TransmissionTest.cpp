@@ -37,7 +37,7 @@ float AUDIO_GAIN = 1.0f/75000.0f;
 
 constexpr double PI = 3.14159265358979323846;
 
-const std::string INPUT_FILE = "../bfm.wav";
+const std::string INPUT_FILE = "../fm_simulated.wav";
 
 
 // test
@@ -360,6 +360,7 @@ void controls() {
                 std::cout << "Invalid volume value" << std::endl;
             } else {
                 AUDIO_GAIN = value / 75000;
+                std::cout << "Set volume to " << AUDIO_GAIN << std::endl;
             }
         } else if (cmd == "debug" && in) {
             if (value >= 0) {

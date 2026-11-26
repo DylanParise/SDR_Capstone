@@ -38,13 +38,10 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="added iq reciever will noew go to test">
+    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="amazing progress, everything works. live stream iq data, live dsp blocks, live audio playback. Control commands work like tuning and volume setting">
       <change afterPath="$PROJECT_DIR$/SDR_Stereo_RAHHHH2.wav" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/bfm.wav" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/EthernetReceiver.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetReceiver.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/EthernetReceiver.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetReceiver.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -284,7 +281,8 @@
     <MESSAGE value="filter changes to fix performance, was unable to run at necessary speeds before, now works" />
     <MESSAGE value="a lot of changes, iq streaming to fpga, and more" />
     <MESSAGE value="added iq reciever will noew go to test" />
-    <option name="LAST_COMMIT_MESSAGE" value="added iq reciever will noew go to test" />
+    <MESSAGE value="amazing progress, everything works. live stream iq data, live dsp blocks, live audio playback. Control commands work like tuning and volume setting" />
+    <option name="LAST_COMMIT_MESSAGE" value="amazing progress, everything works. live stream iq data, live dsp blocks, live audio playback. Control commands work like tuning and volume setting" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
