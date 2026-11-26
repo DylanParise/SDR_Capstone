@@ -38,13 +38,9 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="filter changes to fix performance, was unable to run at necessary speeds before, now works">
+    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="a lot of changes, iq streaming to fpga, and more">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetTransmitter.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/EthernetTransmitter.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetTransmitter.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/IqWavReader.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/IqWavReader.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/IqWavReader.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/IqWavReader.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/SDRTest.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -282,7 +278,8 @@
     <MESSAGE value="fixed transmission test, test worked as intended" />
     <MESSAGE value="pi build" />
     <MESSAGE value="filter changes to fix performance, was unable to run at necessary speeds before, now works" />
-    <option name="LAST_COMMIT_MESSAGE" value="filter changes to fix performance, was unable to run at necessary speeds before, now works" />
+    <MESSAGE value="a lot of changes, iq streaming to fpga, and more" />
+    <option name="LAST_COMMIT_MESSAGE" value="a lot of changes, iq streaming to fpga, and more" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

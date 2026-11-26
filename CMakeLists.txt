@@ -110,6 +110,8 @@ add_executable(TransmissionTest
         src/StereoDecoder.h
         src/EthernetTransmitter.cpp
         src/EthernetTransmitter.h
+        src/EthernetReceiver.cpp
+        src/EthernetReceiver.h
 )
 
 if (WIN32)
