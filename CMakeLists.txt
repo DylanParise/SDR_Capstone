@@ -116,6 +116,9 @@ add_executable(TransmissionTest
 
 if (WIN32)
     target_link_libraries(TransmissionTest ws2_32)
+else()
+    find_package(Threads REQUIRED)
+    target_link_libraries(TransmissionTest PRIVATE Threads::Threads)
 endif()
 
 if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm")

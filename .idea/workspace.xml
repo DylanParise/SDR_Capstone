@@ -38,9 +38,13 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="a lot of changes, iq streaming to fpga, and more">
+    <list default="true" id="924a9815-0a63-488a-b227-e76a5525b251" name="Changes" comment="added iq reciever will noew go to test">
+      <change afterPath="$PROJECT_DIR$/SDR_Stereo_RAHHHH2.wav" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/bfm.wav" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/EthernetReceiver.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetReceiver.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/EthernetReceiver.h" beforeDir="false" afterPath="$PROJECT_DIR$/src/EthernetReceiver.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/src/Tests/TransmissionTest.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -51,7 +55,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Release-Raspberry Pi" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Release" />
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
@@ -94,46 +98,46 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;C/C++ File.TransmissionTest.cpp.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.BufferTest.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.DemodulatorTest.cpp.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.FilterTest.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.SDRTest.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.SDR_Capstone.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.StereoDecoderTest.cpp.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.TapGeneratorTest.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.TransmissionTest.cpp.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.TransmissionTest.executor&quot;: &quot;Run&quot;,
-    &quot;CMake Application.TunerTest.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;NICK&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/xxkin/CLionProjects/SDR_Capstone/src&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;CMakeSettings&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "C/C++ File.TransmissionTest.cpp.executor": "Run",
+    "CMake Application.BufferTest.executor": "Run",
+    "CMake Application.DemodulatorTest.cpp.executor": "Run",
+    "CMake Application.FilterTest.executor": "Run",
+    "CMake Application.SDRTest.executor": "Run",
+    "CMake Application.SDR_Capstone.executor": "Run",
+    "CMake Application.StereoDecoderTest.cpp.executor": "Run",
+    "CMake Application.TapGeneratorTest.executor": "Run",
+    "CMake Application.TransmissionTest.cpp.executor": "Run",
+    "CMake Application.TransmissionTest.executor": "Run",
+    "CMake Application.TunerTest.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.RadMigrateCodeStyle": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "NICK",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/xxkin/CLionProjects/SDR_Capstone/src",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "web.server"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\xxkin\CLionProjects\SDR_Capstone\src" />
@@ -279,7 +283,8 @@
     <MESSAGE value="pi build" />
     <MESSAGE value="filter changes to fix performance, was unable to run at necessary speeds before, now works" />
     <MESSAGE value="a lot of changes, iq streaming to fpga, and more" />
-    <option name="LAST_COMMIT_MESSAGE" value="a lot of changes, iq streaming to fpga, and more" />
+    <MESSAGE value="added iq reciever will noew go to test" />
+    <option name="LAST_COMMIT_MESSAGE" value="added iq reciever will noew go to test" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

@@ -10,7 +10,7 @@
     #include <ws2tcpip.h>
     using socket_t = SOCKET;
 #define CLOSE_SOCKET closesocket
-inline int lastSocketError() { return WSAGetLastError(); }
+//inline int lastSocketError() { return WSAGetLastError(); }
 #else
     #include <sys/socket.h>
     #include <sys/time.h>
@@ -52,7 +52,7 @@ public:
 
     // Wait for the next IQ packet and APPEND its samples to 'samples'.
     // Samples are scaled to about -1..1. Returns number of IQ pairs added (0 on timeout or bad packet).
-    size_t receiveIQPacket(std::complex<float>& iq);
+    size_t receiveIQPacket(std::vector<std::complex<float>>& samples);
 
     uint64_t getPacketsReceived() const { return packetsReceived; }
     uint64_t getPacketsLost()     const { return packetsLost; }

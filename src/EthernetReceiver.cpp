@@ -81,7 +81,7 @@ int EthernetReceiver::receivePacket() {
 }
 
 // receive one IQ packet and append its samples
-size_t EthernetReceiver::receiveIQPacket(std::complex<float>& iq) {
+size_t EthernetReceiver::receiveIQPacket(std::vector<std::complex<float>>& samples) {
     int bytes = this->receivePacket();
     if (bytes == 0) return 0; // nothing arrived before the timeout
 
@@ -111,9 +111,7 @@ size_t EthernetReceiver::receiveIQPacket(std::complex<float>& iq) {
         int16_t q = static_cast<int16_t>(buffer[k + 2] | (buffer[k + 3] << 8));
 
         // scale to about -1..1 like the float samples the rest of the pipeline uses
-        //samples.emplace_back(i / 32768.0f, q / 32768.0f);
-
-        iq = (i,q);
+        samples.emplace_back(i / 32768.0f, q / 32768.0f);
     }
 
     return pairCount;
