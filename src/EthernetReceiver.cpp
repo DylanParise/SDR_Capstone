@@ -43,7 +43,7 @@ EthernetReceiver::EthernetReceiver(uint8_t packetHeader, uint16_t port, int time
         socklen_t len = sizeof actual;
     #endif
     getsockopt(s, SOL_SOCKET, SO_RCVBUF, reinterpret_cast<char*>(&actual), &len);
-    std::cout << "socket receive buffer: " << actual << " bytes\n";
+    std::cout << "socket receive buffer: " << actual << " bytes" << std::endl;
 
     // listen on all interfaces at the given port
     std::memset(&local, 0, sizeof local);

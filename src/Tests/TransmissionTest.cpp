@@ -31,13 +31,13 @@ constexpr float FIRST_RATE = 1000000.0f;
 constexpr float IQ_RATE = 250000.0f;
 constexpr uint32_t AUDIO_RATE = 50000;
 
-constexpr float DEEMPHASIS_US = 50.0f;
+constexpr float DEEMPHASIS_US = 75.0f;
 //constexpr float AUDIO_GAIN = 2.0f / 75000.0f;
 float AUDIO_GAIN = 1.0f/75000.0f;
 
 constexpr double PI = 3.14159265358979323846;
 
-const std::string INPUT_FILE = "../fm_simulated.wav";
+const std::string INPUT_FILE = "../bfm.wav";
 
 
 // test
@@ -355,12 +355,12 @@ void controls() {
             } else {
                 std::cout << "Invalid preset" << std::endl;
             }
-        } else if (cmd == "volume") {
-            if (value < 0 || value > 4) {
+        } else if (cmd == "volume" && in) {
+            if (value < 0 || value > 10) {
                 std::cout << "Invalid volume value" << std::endl;
             } else {
                 AUDIO_GAIN = value / 75000;
-                std::cout << "Set volume to " << AUDIO_GAIN << std::endl;
+                std::cout << "Set volume to " << value << std::endl;
             }
         } else if (cmd == "debug" && in) {
             if (value >= 0) {
@@ -381,7 +381,9 @@ int main() {
 
         // PUT THE IQ STREAMER & IQ RECIEVER & CONTROL CMDS ON DIFFERENT THREADS
         std::thread streamer(iqStreamer);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
         std::thread reciever(iqReciever);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
         std::thread control(controls);
 
         streamer.join();

@@ -33,12 +33,12 @@ EthernetTransmitter::EthernetTransmitter(uint8_t packetHeader, uint16_t packetSi
         int actual = 0;
         int len = sizeof actual;
         getsockopt(s, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<char*>(&actual), &len);
-        std::cout << "socket send buffer: " << actual << " bytes\n";
+        std::cout << "socket send buffer: " << actual << " bytes" << std::endl;
     #else
         int actual = 0;
         socklen_t len = sizeof actual;
         getsockopt(s, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<char*>(&actual), &len);
-        std::cout << "socket send buffer: " << actual << " bytes\n";
+        std::cout << "socket send buffer: " << actual << " bytes" << std::endl;
     #endif
 
     std::memset(&dest, 0, sizeof dest);
