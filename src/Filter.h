@@ -48,6 +48,8 @@ public:
     int getDecimationCounter();
     void setDecimationCounter(int decimationCounter);
 
+    void setTaps(std::vector<float> tapsIn);
+
 private:
     std::vector<float> taps;          // stored reversed (oldest-first)
     std::vector<float> histI, histQ;  // 2*N each: history stored twice

@@ -116,3 +116,7 @@ std::optional<std::complex<float>> Filter::process(std::complex<float> sample) {
     }
     return std::complex<float>(sumI, sumQ);
 }
+
+void Filter::setTaps(std::vector<float> tapsIn) {
+    this->taps = tapsIn;
+}

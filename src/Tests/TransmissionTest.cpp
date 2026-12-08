@@ -31,25 +31,67 @@ constexpr float FIRST_RATE = 1000000.0f;
 constexpr float IQ_RATE = 250000.0f;
 constexpr uint32_t AUDIO_RATE = 50000;
 
-constexpr float DEEMPHASIS_US = 75.0f;
+constexpr float DEEMPHASIS_US = 50.0f;
 //constexpr float AUDIO_GAIN = 2.0f / 75000.0f;
-float AUDIO_GAIN = 1.0f/75000.0f;
+float AUDIO_GAIN = 0.1f/75000.0f;
 
 constexpr double PI = 3.14159265358979323846;
 
-const std::string INPUT_FILE = "../bfm.wav";
+const std::string INPUT_FILE_1 = "../bfm.wav";
+const std::string INPUT_FILE_2 = "../bfm_simulated.wav";
 
+int datasetSelect = 1;
+
+bool sweeping = false;
 
 // test
 constexpr size_t PAIRS_PER_PACKET = 367; // how many i+q pairs in a 1468 byte eth packet. each i+q is 32 bit aka 4 byte so 1468/4
 constexpr uint64_t MAX_BACKLOG = 32000; // how many samples you can be behind in sending before it just skips ahead to live (32000/4000000) = ~8ms lag until it skips ahead
 
 std::atomic<bool> IQ_STREAMER_ENABLED = true;
-std::atomic<bool> IQ_RECIEVER_ENABLED = true;
+std::atomic<bool> IQ_RECIEVER_ENABLED = false; // this gets turned on when iq streamer is good to go
 std::atomic<bool> DEBUG = false;
 
 constexpr double CENTER_FREQ_HZ = 98.0e6;
 constexpr double ADC_RATE_HZ = 25.0e6;
+
+int minPairs = 0;
+
+/// AAAAAAA
+///
+///
+///
+///
+///
+///
+
+// blocka
+DCBlocker dcBlocker(0.0001f);
+
+// Left and right audio processing
+Deemphasis leftDeemphasis(
+    IQ_RATE, DEEMPHASIS_US
+);
+
+Deemphasis rightDeemphasis(
+    IQ_RATE, DEEMPHASIS_US
+);
+
+Filter leftAudioFilter(
+        TapGenerator::lowPass(
+            151, 15000.0f, IQ_RATE
+        ),
+        5
+    );
+
+Filter rightAudioFilter(
+    TapGenerator::lowPass(
+        151, 15000.0f, IQ_RATE
+    ),
+    5
+);
+
+size_t   pos = 0;            // position in the dataset (in pairs)
 
 uint32_t tuneToPhaseInc(double tuneFreq) {
     const int64_t inc = std::llround(((tuneFreq - CENTER_FREQ_HZ) / ADC_RATE_HZ) * 4294967296.0);
@@ -68,46 +110,75 @@ void sendTuneCommand(EthernetTransmitter& control, uint32_t phaseInc) {
 void iqStreamer() { // livestream iq data!
 
     // SETUP THE BROADCAST WAV READER
-    IqWavReader reader(INPUT_FILE);
+    IqWavReader reader1(INPUT_FILE_1);
+    IqWavReader reader2(INPUT_FILE_2);
 
-    if (reader.getSampleRate() != static_cast<uint32_t>(INPUT_RATE)) {
+    /*if (reader.getSampleRate() != static_cast<uint32_t>(INPUT_RATE)) {
         throw std::runtime_error(
             "Expected 4 MHz I/Q recording"
         );
-    }
+    }*/
 
     EthernetTransmitter iqStream(0x03, 1468); // iq streamer initialized
 
     // LOAD ENTIRE FM BROADCAST DATA SET INTO A VECTOR OF I & Q SAMPLES ONCE ON STARTUP
-    std::vector<int16_t> broadcastDataset;
+    std::vector<int16_t> broadcastDataset1;
+    broadcastDataset1.reserve(reader1.getTotalSamples()*2); // reserve space in memory for all the iq samples
 
-    broadcastDataset.reserve(reader.getTotalSamples()*2); // reserve space in memory for all the iq samples
-
-    std::cout << "Reserved space for broadcast data set. Size: " << reader.getTotalSamples()*2 << std::endl;
+    std::cout << "Reserved space for broadcast data set 1. Size: " << reader1.getTotalSamples()*2 << std::endl;
 
     int16_t i;
     int16_t q;
 
-    while (reader.readRawSample(i, q)) {
-        broadcastDataset.push_back(i); // Add the next I sample
-        broadcastDataset.push_back(q); // Add the next Q sample
+    // READ THE DATA SET SAMPLES
+    while (reader1.readRawSample(i, q)) {
+        broadcastDataset1.push_back(i); // Add the next I sample
+        broadcastDataset1.push_back(q); // Add the next Q sample
     }
 
-    std::cout << "Loaded broadcast data set. Size: " << broadcastDataset.size() << std::endl;
+    std::cout << "Loaded broadcast data set 1. Size: " << broadcastDataset1.size() << std::endl;
+
+    std::vector<int16_t> broadcastDataset2;
+    broadcastDataset2.reserve(reader2.getTotalSamples()*2); // reserve space in memory for all the iq samples
+
+    std::cout << "Reserved space for broadcast data set 2. Size: " << reader2.getTotalSamples()*2 << std::endl;
+
+    while (reader2.readRawSample(i, q)) {
+        broadcastDataset2.push_back(i); // Add the next I sample
+        broadcastDataset2.push_back(q); // Add the next Q sample
+    }
+
+    std::cout << "Loaded broadcast data set 2. Size: " << broadcastDataset2.size() << std::endl;
+
+    std::cout << "Receiver enabled" << std::endl;
+    IQ_RECIEVER_ENABLED = true;
+
+    uint64_t dataset1 = reader1.getTotalSamples();
+    uint64_t dataset2 = reader2.getTotalSamples();
+    if (dataset1 < dataset2) {
+        minPairs = dataset1;
+    } else {
+        minPairs = dataset2;
+    }
 
     // LIVE STREAM OF I/Q SAMPLES TO SEND OVER ETHERNET
 
     using Clock = std::chrono::steady_clock;
     const auto start = Clock::now();
 
-    size_t   pos = 0;            // position in the dataset (in pairs)
     uint64_t pairsSent = 0;      // total pairs sent since start
     uint64_t stalls = 0;         // times we fell too far behind
 
     auto     lastReport = start;
     uint64_t pairsAtLastReport = 0;
 
-    while (IQ_STREAMER_ENABLED) {
+    while (true) {
+        if (!IQ_STREAMER_ENABLED) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(500)); // pause for 0.5 second if streamer is off
+            //std::cout << "Test1" << IQ_STREAMER_ENABLED.load() << std::endl;
+            continue;
+        }
+
         // How many pairs should have been sent by now
         const double elapsed = std::chrono::duration<double>(Clock::now() - start).count();
         const uint64_t due = static_cast<uint64_t>(elapsed * INPUT_RATE);
@@ -121,12 +192,21 @@ void iqStreamer() { // livestream iq data!
 
         // Send everything that's due
         while (pairsSent < due) {
-            const size_t n = std::min(PAIRS_PER_PACKET, reader.getTotalSamples() - pos); // how many samples we need to send (if at end of samples then only send as many as we have remaining)
-            iqStream.sendIQPacket(&broadcastDataset[2 * pos], n);
+            if (datasetSelect == 0) {
+                const size_t n = std::min(PAIRS_PER_PACKET, reader1.getTotalSamples() - pos); // how many samples we need to send (if at end of samples then only send as many as we have remaining)
+                iqStream.sendIQPacket(&broadcastDataset1[2 * pos], n);
 
-            pos += n;
-            pairsSent += n;
-            if (pos == reader.getTotalSamples()) pos = 0;   // loop back to the start of the file
+                pos += n;
+                pairsSent += n;
+                if (pos == reader1.getTotalSamples()) pos = 0;   // loop back to the start of the file
+            } else {
+                const size_t n = std::min(PAIRS_PER_PACKET, reader2.getTotalSamples() - pos); // how many samples we need to send (if at end of samples then only send as many as we have remaining)
+                iqStream.sendIQPacket(&broadcastDataset2[2 * pos], n);
+
+                pos += n;
+                pairsSent += n;
+                if (pos == reader2.getTotalSamples()) pos = 0;   // loop back to the start of the file
+            }
         }
 
         // Once per second: report the actual rate
@@ -174,33 +254,14 @@ void iqReciever() { // recieve half-processed iq samples from fpga, finish proce
 
     // FM demodulation and DC blocking
     Demodulator demodulator(IQ_RATE);
-    DCBlocker dcBlocker(0.0001f);
+    // dc blocekr wuz here
 
     // Existing stereo decoder
     StereoDecoder stereoDecoder(IQ_RATE);
 
-    // Left and right audio processing
-    Deemphasis leftDeemphasis(
-        IQ_RATE, DEEMPHASIS_US
-    );
+    // demphasis wuz here
 
-    Deemphasis rightDeemphasis(
-        IQ_RATE, DEEMPHASIS_US
-    );
-
-    Filter leftAudioFilter(
-        TapGenerator::lowPass(
-            151, 15000.0f, IQ_RATE
-        ),
-        5
-    );
-
-    Filter rightAudioFilter(
-        TapGenerator::lowPass(
-            151, 15000.0f, IQ_RATE
-        ),
-        5
-    );
+    // filter was shere
 
     AudioResampler resampler;
 
@@ -216,7 +277,13 @@ void iqReciever() { // recieve half-processed iq samples from fpga, finish proce
 
     std::vector<std::complex<float>> samples; // holds a packet of samples
 
-        while (IQ_RECIEVER_ENABLED) {
+        while (true) {
+
+            if (!IQ_RECIEVER_ENABLED) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(500)); // pause for 0.5 second if receiver is off
+                //std::cout << "Test1" << IQ_RECIEVER_ENABLED.load() << std::endl;
+                continue;
+            }
 
             samples.clear(); // clear old recieved samples
 
@@ -321,6 +388,11 @@ void controls() {
 
         in >> cmd >> value; // seperate the sent command into parts
 
+        if (sweeping) {
+            //std::cout << "Sweep in progress. Wait until complete" << std::endl;
+            continue;
+        }
+
         if (cmd == "tune" && in) {
             // tune command and no error in syntax
             if (value >= 85.5 && value <= 110.5) {
@@ -330,7 +402,7 @@ void controls() {
             } else {
                 std::cout << "Invalid tune frequency <<" << std::endl;
             }
-        } else if (cmd == "preset" && in) {
+        } else if (cmd == "preset" && in && datasetSelect == 0) {
             if (value == 0) { // no offset
                 sendTuneCommand(control, tuneToPhaseInc(CENTER_FREQ_HZ));
                 std::cout << "Set tuning frequency to " << CENTER_FREQ_HZ << " MHz" << std::endl;
@@ -362,12 +434,108 @@ void controls() {
                 AUDIO_GAIN = value / 75000;
                 std::cout << "Set volume to " << value << std::endl;
             }
-        } else if (cmd == "debug" && in) {
-            if (value >= 0) {
-                DEBUG = true;
+        } else if (cmd == "debug") {
+            std::cout << "***** SDR INFORMATION *****" << std::endl;
+            std::cout << "DE-EMPHASIS: " << leftDeemphasis.getTimeConstant() << " (us)" << std::endl;
+            std::cout << "DC BLOCKER : " << dcBlocker.getAlpha() << " (??)" << std::endl;
+            std::cout << "***************************" << std::endl;
+        } else if (cmd == "stream" && in) {
+            if (value > 0) {
+                IQ_STREAMER_ENABLED = true;
+                std::cout << "I/Q STREAMING ENABLED" << std::endl;
             } else {
-                DEBUG = false;
+                IQ_STREAMER_ENABLED = false;
+                std::cout << "I/Q STREAMING DISABLED" << std::endl;
             }
+        } else if (cmd == "receive" && in) {
+            if (value > 0) {
+                IQ_RECIEVER_ENABLED = true;
+                std::cout << "I/Q RECEIVING ENABLED" << std::endl;
+            } else {
+                IQ_RECIEVER_ENABLED = false;
+                std::cout << "I/Q RECEIVING DISABLED" << std::endl;
+            }
+        } else if (cmd == "dataset" && in) {
+            if (value == 0) {
+                datasetSelect = 0;
+                std::cout << "REAL DATASET SELECTED" << std::endl;
+            } else if (value == 1) {
+                datasetSelect = 1;
+                std::cout << "SIMULATED DATASET SELECTED" << std::endl;
+            } else {
+                std::cout << "Invalid dataset value" << std::endl;
+            }
+
+            if (pos >= minPairs) { // need this to prevent crashing if datasets have different size
+                pos = 0;
+            }
+        } else if (cmd == "deemphasis" && in) {
+            if (value >= 0) {
+                leftDeemphasis.setTimeConstant(value);
+                rightDeemphasis.setTimeConstant(value);
+
+                std::cout << "Set de-emphasis to " << value << " microseconds" << std::endl;
+            } else {
+                std::cout << "Invalid de-emphasis value" << std::endl;
+            }
+        } else if (cmd == "dcblocker" && in) {
+            if (value >= 0) {
+                dcBlocker.setAlpha(value);
+
+                std::cout << "Set dc blocker alpha to " << value << std::endl;
+            } else {
+                std::cout << "Invalid de-emphasis value" << std::endl;
+            }
+        } else if (cmd == "sweep" && in && IQ_STREAMER_ENABLED) {
+            // only made this sweep command for our tests will have to fix when real hardware connect
+            if (value > 0 && value <= 60) {
+                std::cout << value << " second sweep is starting" << std::endl;
+
+                double range = 4e6; // for our data sets the bandwidth is 4mhz
+
+                double progress = 0;
+                auto start = std::chrono::steady_clock::now();
+
+                while (progress < 1) {
+                    float freq = CENTER_FREQ_HZ - 2e6 + (progress * range);
+                    sendTuneCommand(control, tuneToPhaseInc(freq));
+
+                    auto now = std::chrono::steady_clock::now();
+
+                    std::chrono::duration<double> dt = (now-start);
+                    progress = dt.count()/value;
+
+                    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+
+
+                }
+
+                std::cout << "Sweep complete" << std::endl;
+            } else {
+                std::cout << "Invalid sweep time" << std::endl;
+            }
+        } else if (cmd == "lowpass" && in) {
+            if (value > 0) {
+                auto newTaps = TapGenerator::lowPass(151, value * 1e3, IQ_RATE);
+                leftAudioFilter.setTaps(newTaps);
+                rightAudioFilter.setTaps(newTaps);
+                std::cout << "Set lowpass cutoff frequency to " << value << "kHz" << std::endl;
+            } else {
+                std::cout << "Invalid lowpass value" << std::endl;
+            }
+        } else if (cmd == "default") {
+            auto newTaps = TapGenerator::lowPass(151, 15e3, IQ_RATE);
+            leftAudioFilter.setTaps(newTaps);
+            rightAudioFilter.setTaps(newTaps);
+
+            dcBlocker.setAlpha(0.0001);
+
+            leftDeemphasis.setTimeConstant(DEEMPHASIS_US);
+            rightDeemphasis.setTimeConstant(DEEMPHASIS_US);
+
+            std::cout << "Reset to default settings" << std::endl;
+        } else {
+            std::cout << "Invalid command" << std::endl;
         }
     }
 }

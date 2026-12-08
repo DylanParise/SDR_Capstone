@@ -15,6 +15,9 @@ public:
     float getDcEstimate();
 
     void reset();
+
+    void setAlpha(float alpha);
+    float getAlpha();
 };
 
 #endif // SDR_CAPSTONE_DCBLOCKER_H

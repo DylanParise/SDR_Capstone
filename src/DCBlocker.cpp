@@ -24,3 +24,11 @@ float DCBlocker::getDcEstimate() {
 void DCBlocker::reset() {
     dcEstimate = 0.0f;
 }
+
+void DCBlocker::setAlpha(float alphaIn) {
+    this->alpha = alphaIn;
+}
+
+float DCBlocker::getAlpha() {
+    return this->alpha;
+}
